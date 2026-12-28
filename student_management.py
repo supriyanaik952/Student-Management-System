@@ -73,3 +73,23 @@ def delete_student():
         return
     save_students(updated)
     print("Student deleted successfully!")    
+
+
+
+def main():
+    actions = {"1": add_student, "2": display_students, "3": search_student,
+               "4": update_student, "5": delete_student}
+    while True:
+        print("\n===== STUDENT MANAGEMENT =====")
+        print("1. Add Student\n2. Display Students\n3. Search Student")
+        print("4. Update Student\n5. Delete Student\n6. Exit")
+        choice = input("Enter choice: ")
+        if choice == "6":
+            break
+        if choice in actions:
+            actions[choice]()
+        else:
+            print("Invalid choice!")
+
+if __name__ == "__main__":
+    main()    
