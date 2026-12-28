@@ -37,3 +37,13 @@ def display_students():
         return
     for s in students:
         print(s)    
+
+
+def search_student():
+    sid = input("Enter Student ID: ")
+    for s in read_students():
+        if s["ID"] == sid:
+            print("Student Found!")
+            print(s)
+            return
+    print("Student not found!")        
