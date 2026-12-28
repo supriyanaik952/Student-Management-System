@@ -47,3 +47,18 @@ def search_student():
             print(s)
             return
     print("Student not found!")        
+
+
+
+def update_student():
+    students = read_students()
+    sid = input("Enter Student ID: ")
+    for s in students:
+        if s["ID"] == sid:
+            s["Name"] = input("Enter New Name: ")
+            s["Semester"] = input("Enter New Semester: ")
+            s["Department"] = input("Enter New Department: ")
+            save_students(students)
+            print("Student updated successfully!")
+            return
+    print("Student not found!")    
